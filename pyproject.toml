@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-smolvlm"
+version = "0.1.0"
+description = "SmolVLM vision service integration for the Pipecat voice agent framework"
+readme = "README.md"
+license = { text = "BSD-2-Clause" }
+requires-python = ">=3.10"
+authors = [{ name = "Rahul", email = "rs069000@gmail.com" }]
+keywords = [
+    "pipecat",
+    "voice agent",
+    "vision",
+    "smolvlm",
+    "multimodal",
+    "llm",
+    "huggingface",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    # Pipecat core — loosely pinned so integrators can control the version
+    "pipecat-ai>=0.0.100",
+    # Vision model dependencies
+    "torch>=2.1.0",
+    "transformers==4.49.0",
+    "Pillow>=10.0.0",
+    "accelerate>=0.27.0",
+]
+
+[project.optional-dependencies]
+# Flash Attention 2 — significant speedup on CUDA (requires gcc / nvcc)
+flash-attn = ["flash-attn>=2.5.0"]
+
+# Intel XPU support
+xpu = ["intel-extension-for-pytorch"]
+
+# Dev / CI tooling
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.9",
+    "types-Pillow",
+]
+
+[project.urls]
+Homepage = "https://github.com/pipecat-ai/pipecat-community"
+Repository = "https://github.com/pipecat-ai/pipecat-community"
+"Bug Tracker" = "https://github.com/pipecat-ai/pipecat-community/issues"
+Documentation = "https://docs.pipecat.ai"
+
+# ---------------------------------------------------------------------------
+# Hatch build config
+# ---------------------------------------------------------------------------
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipecat_smolvlm"]
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
